@@ -1,0 +1,1996 @@
+<!-- 这是界面样稿，数据都是示例，仅用于展示外观与操作流程，不会对电脑做任何修改 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>锐调 RuiTune · 界面样稿</title>
+  <style>
+    :root {
+      --bg-wallpaper: linear-gradient(135deg, #dce8ff 0%, #f1f4fb 48%, #e4e9f7 100%);
+      --window-bg: #f5f5f7;
+      --titlebar-bg: rgba(255, 255, 255, 0.72);
+      --sidebar-bg: rgba(242, 242, 247, 0.72);
+      --card-bg: #ffffff;
+      --card-subtle: #f2f2f7;
+      --modal-bg: rgba(255, 255, 255, 0.86);
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #8e8e93;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --green: #34C759;
+      --green-soft: rgba(52, 199, 89, 0.14);
+      --orange: #FF9F0A;
+      --orange-soft: rgba(255, 159, 10, 0.15);
+      --red: #FF3B30;
+      --red-soft: rgba(255, 59, 48, 0.14);
+      --shadow-window: 0 28px 70px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --toggle-off: #e5e5ea;
+      --ring-track: rgba(0, 0, 0, 0.08);
+      --toast-bg: rgba(29, 29, 31, 0.88);
+      --toast-text: #ffffff;
+      --ccd0-bar: #007AFF;
+      --ccd1-bar: #64A8FF;
+    }
+
+    html[data-theme="dark"] {
+      --bg-wallpaper: linear-gradient(135deg, #0b1020 0%, #161b29 50%, #101522 100%);
+      --window-bg: #1c1c1e;
+      --titlebar-bg: rgba(44, 44, 46, 0.72);
+      --sidebar-bg: rgba(36, 36, 38, 0.74);
+      --card-bg: #2c2c2e;
+      --card-subtle: #242426;
+      --modal-bg: rgba(44, 44, 46, 0.86);
+      --text-primary: #f5f5f7;
+      --text-secondary: #aeaeb2;
+      --text-tertiary: #8e8e93;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #0A84FF;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --green: #34C759;
+      --green-soft: rgba(52, 199, 89, 0.18);
+      --orange: #FF9F0A;
+      --orange-soft: rgba(255, 159, 10, 0.2);
+      --red: #FF3B30;
+      --red-soft: rgba(255, 59, 48, 0.18);
+      --shadow-window: 0 32px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.24);
+      --toggle-off: #3a3a3c;
+      --ring-track: rgba(255, 255, 255, 0.1);
+      --toast-bg: rgba(245, 245, 247, 0.92);
+      --toast-text: #1d1d1f;
+      --ccd0-bar: #0A84FF;
+      --ccd1-bar: #5AC8FA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "MiSans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background: var(--bg-wallpaper);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s ease, color 0.2s ease;
+    }
+
+    .app-window {
+      width: 1200px;
+      max-width: 100%;
+      height: 780px;
+      max-height: calc(100vh - 40px);
+      background: var(--window-bg);
+      border-radius: 12px;
+      box-shadow: var(--shadow-window);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .titlebar {
+      height: 36px;
+      flex-shrink: 0;
+      background: var(--titlebar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 16px;
+      user-select: none;
+    }
+
+    .titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .titlebar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .win-controls {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .win-btn {
+      width: 38px;
+      height: 35px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+      font-size: 13px;
+      transition: background 0.15s ease;
+    }
+    .win-btn:hover { background: var(--border); }
+    .win-btn.close:hover { background: #e81123; color: #fff; }
+
+    .app-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px 14px;
+      user-select: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 18px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--accent), #4da3ff);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.28);
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-item:hover { background: var(--border); }
+    .nav-item.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 122, 255, 0.25);
+    }
+    .nav-item svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .machine-mini {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .machine-mini-label {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-bottom: 2px;
+    }
+    .machine-mini-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .main-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 34px 36px;
+      position: relative;
+    }
+
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+      animation: pageEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 16px;
+    }
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+    .page-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+    .demo-tag {
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--text-tertiary);
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      user-select: none;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .grid-2 .card { margin-bottom: 0; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--card-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--border); }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-lg { padding: 12px 28px; font-size: 15px; border-radius: 12px; }
+    .btn-sm { padding: 5px 12px; font-size: 12px; border-radius: 8px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-gray { background: var(--card-subtle); color: var(--text-secondary); border: 1px solid var(--border); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-orange { background: var(--orange-soft); color: var(--orange); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+
+    /* Home Ring & Hardware */
+    .score-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 20px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin-bottom: 14px;
+    }
+    .ring-svg { width: 170px; height: 170px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--ring-track); stroke-width: 14; }
+    .ring-fg {
+      fill: none;
+      stroke: var(--orange);
+      stroke-width: 14;
+      stroke-linecap: round;
+      transition: stroke 0.3s ease;
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-score {
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .ring-unit {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .score-summary {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .hw-list { display: flex; flex-direction: column; gap: 10px; }
+    .hw-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .hw-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .hw-key { color: var(--text-secondary); flex-shrink: 0; }
+    .hw-val { font-weight: 600; text-align: right; }
+
+    .issue-list { display: flex; flex-direction: column; gap: 10px; }
+    .issue-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--card-subtle);
+    }
+    .issue-left { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .dot-red { background: var(--red); }
+    .dot-orange { background: var(--orange); }
+    .dot-green { background: var(--green); }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--card-bg);
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .step-node {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+    .step-node.done, .step-node.current { color: var(--text-primary); }
+    .step-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border-strong);
+    }
+    .step-node.done .step-circle { background: var(--green); color: #fff; border-color: var(--green); }
+    .step-node.current .step-circle { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .step-line { flex: 1; height: 2px; background: var(--border); border-radius: 2px; }
+    .step-line.done { background: var(--green); }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .opt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+    }
+    .opt-item-name { font-weight: 600; }
+    .opt-status {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid var(--border-strong);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--card-subtle);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.7s ease;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider-round {
+      position: absolute;
+      inset: 0;
+      background: var(--toggle-off);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .slider-round::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .switch input:checked + .slider-round { background: var(--green); }
+    .switch input:checked + .slider-round::before { transform: translateX(20px); }
+    .switch input:disabled + .slider-round { opacity: 0.45; cursor: not-allowed; }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .setting-row:first-child { padding-top: 0; }
+    .setting-title {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .setting-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .seg-btn {
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .seg-btn.active {
+      background: var(--card-bg);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .apple-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--card-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 6px 12px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .apple-select:hover, .apple-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* CPU Cards & Cores */
+    .scene-card {
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--card-subtle);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .scene-card:hover { border-color: var(--border-strong); }
+    .scene-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .scene-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .scene-desc { font-size: 13px; color: var(--text-secondary); }
+
+    .notice-yellow {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--orange-soft);
+      border: 1px solid rgba(255, 159, 10, 0.35);
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 6px 0 4px;
+    }
+
+    .ccd-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 10px 0 8px;
+    }
+    .core-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .core-cell {
+      padding: 10px 6px;
+      border-radius: 10px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .core-cell.testing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.04);
+    }
+    .core-cell.passed { border-color: rgba(52, 199, 89, 0.5); }
+    .core-id { font-size: 11px; color: var(--text-tertiary); }
+    .core-val { font-size: 15px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* Monitor */
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .stat-label { font-size: 12.5px; color: var(--text-secondary); }
+    .stat-value { font-size: 26px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; }
+
+    .freq-bars {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 150px;
+      padding: 12px 6px 4px;
+    }
+    .freq-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .freq-val { font-size: 10px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+    .freq-track {
+      width: 100%;
+      max-width: 24px;
+      height: 105px;
+      background: var(--card-subtle);
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .freq-fill {
+      width: 100%;
+      border-radius: 6px;
+      transition: height 0.45s ease;
+    }
+    .freq-name { font-size: 11px; color: var(--text-secondary); }
+
+    /* Timeline */
+    .timeline-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card-subtle);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .timeline-detail {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .timeline-item.open .timeline-detail { display: block; }
+    .diff-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+    .modal-backdrop.show { display: flex; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-box {
+      width: 440px;
+      max-width: 100%;
+      background: var(--modal-bg);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    .modal-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .modal-body { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .modal-body ol { padding-left: 20px; margin: 8px 0; }
+    .modal-body li { margin-bottom: 6px; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-window">
+    <div class="titlebar">
+      <div class="titlebar-left">
+        <span class="titlebar-dot"></span>
+        <span>锐调 RuiTune</span>
+      </div>
+      <div class="win-controls" aria-hidden="true">
+        <button class="win-btn" tabindex="-1">&#8211;</button>
+        <button class="win-btn" tabindex="-1">&#9633;</button>
+        <button class="win-btn close" tabindex="-1">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="app-body">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">锐</div>
+          <div>
+            <div class="brand-name">锐调</div>
+            <div class="brand-sub">RuiTune</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="nav-list">
+          <button class="nav-item active" data-page="home">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+            <span>首页</span>
+          </button>
+          <button class="nav-item" data-page="oneclick">
+            <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            <span>一键优化</span>
+          </button>
+          <button class="nav-item" data-page="stutter">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span>卡顿排查</span>
+          </button>
+          <button class="nav-item" data-page="windows">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+            <span>Windows 优化</span>
+          </button>
+          <button class="nav-item" data-page="cpu">
+            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+            <span>处理器调优</span>
+          </button>
+          <button class="nav-item" data-page="monitor">
+            <svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+            <span>实时监控</span>
+          </button>
+          <button class="nav-item" data-page="backup">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+            <span>存档与还原</span>
+          </button>
+          <button class="nav-item" data-page="settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>设置</span>
+          </button>
+        </nav>
+
+        <div style="margin-top:12px;padding:0 8px 6px;font-size:12px;font-weight:500;color:var(--text-tertiary);">作者：孙小强</div>
+        <div class="machine-mini" style="margin-top:0;">
+          <div class="machine-mini-label">当前设备</div>
+          <div class="machine-mini-name">锐龙 9 9950X3D · RTX 4090</div>
+        </div>
+      </aside>
+
+      <main class="main-area" id="main-area">
+        <!-- 1. 首页 -->
+        <section class="page active" id="page-home">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">系统体检</h1>
+              <p class="page-desc">已识别到你的双芯片 X3D 台式机，为你匹配专属游戏调优方案</p>
+            </div>
+            <span class="demo-tag">示例数据</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="card score-card">
+              <div class="ring-wrap">
+                <svg class="ring-svg" viewBox="0 0 170 170">
+                  <circle class="ring-bg" cx="85" cy="85" r="70" />
+                  <circle class="ring-fg" id="home-ring-fg" cx="85" cy="85" r="70" stroke-dasharray="439.82" stroke-dashoffset="439.82" />
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-score" id="home-score-num">0</div>
+                  <div class="ring-unit">健康评分</div>
+                </div>
+              </div>
+              <div class="score-summary" id="home-score-summary">还有 5 项可以优化</div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">硬件与驱动识别</div>
+              <div class="hw-list">
+                <div class="hw-row"><span class="hw-key">处理器</span><span class="hw-val">AMD 锐龙 9 9950X3D（16核32线程 · 双芯片 X3D）</span></div>
+                <div class="hw-row"><span class="hw-key">主板与 BIOS</span><span class="hw-val">微星 MPG X670E CARBON WIFI · BIOS 7D70v1K (2024-11-15)</span></div>
+                <div class="hw-row"><span class="hw-key">显卡与驱动</span><span class="hw-val">NVIDIA RTX 4090 · 驱动 566.14</span></div>
+                <div class="hw-row"><span class="hw-key">内存</span><span class="hw-val">64GB DDR5-6000（32GB×2 · 当前 4800 / 双通道）</span></div>
+                <div class="hw-row"><span class="hw-key">显示器连接</span><span class="hw-val" id="home-monitor-val">ROG PG27AQDM · 当前 144Hz / 最高 240Hz · 已接独显接口 ✅</span></div>
+                <div class="hw-row"><span class="hw-key">AMD 驱动与应用</span><span class="hw-val">芯片组 6.10.17.152 · X3D 驱动 1.0.0.9 · Game Bar 7.224</span></div>
+                <div class="hw-row"><span class="hw-key">散热与系统</span><span class="hw-val">水冷散热 · Windows 11 24H2 (26100)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">体检问题清单</div>
+            <div class="issue-list">
+              <div class="issue-row">
+                <div class="issue-left"><span class="dot dot-red"></span><span>内存只跑在 4800（额定 6000）→ 需要在 BIOS 开启 EXPO</span></div>
+                <button class="btn btn-secondary btn-sm" id="btn-msi-expo">查看微星图文教程</button>
+              </div>
+              <div class="issue-row">
+                <div class="issue-left"><span class="dot dot-orange"></span><span>显示器当前刷新率 144Hz（最高支持 240Hz）</span></div>
+                <span class="badge badge-blue">可一键开满</span>
+              </div>
+              <div class="issue-row">
+                <div class="issue-left"><span class="dot dot-orange"></span><span>检测到 MSI Center，可能和锐调抢着改设置</span></div>
+                <span class="badge badge-orange">建议注意</span>
+              </div>
+              <div class="issue-row">
+                <div class="issue-left"><span class="dot dot-orange"></span><span>电源计划不是“卓越性能”</span></div>
+                <span class="badge badge-blue">可一键优化</span>
+              </div>
+              <div class="issue-row">
+                <div class="issue-left"><span class="dot dot-orange"></span><span>后台录制（Game DVR）开着</span></div>
+                <span class="badge badge-blue">可一键优化</span>
+              </div>
+              <div class="issue-row">
+                <div class="issue-left"><span class="dot dot-orange"></span><span>内存完整性已开启（仅专家模式可处理）</span></div>
+                <span class="badge badge-gray">专家可调</span>
+              </div>
+              <div class="issue-row">
+                <div class="issue-left"><span class="dot dot-green"></span><span>显示线已接在 RTX 4090 独显接口 · 核心停放调度正常</span></div>
+                <span class="badge badge-green">正常</span>
+              </div>
+              <div class="issue-row">
+                <div class="issue-left"><span class="dot dot-green"></span><span>X3D 驱动（1.0.0.9）、Game Bar（7.224）与芯片组驱动（6.10.17.152）正常</span></div>
+                <span class="badge badge-green">正常</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:center;padding-top:4px;">
+            <button class="btn btn-primary btn-lg" id="btn-goto-oneclick">一键优化</button>
+          </div>
+        </section>
+
+        <!-- 2. 一键优化 -->
+        <section class="page" id="page-oneclick">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">一键优化</h1>
+              <p class="page-desc">只执行安全、确定有效的设置，不碰容易出问题的深层参数</p>
+            </div>
+            <span class="demo-tag">示例数据</span>
+          </div>
+
+          <div class="stepper">
+            <div class="step-node done"><span class="step-circle">✓</span><span>1. 检测</span></div>
+            <div class="step-line done"></div>
+            <div class="step-node done"><span class="step-circle">✓</span><span>2. 看报告</span></div>
+            <div class="step-line" id="oc-line-2"></div>
+            <div class="step-node current" id="oc-step-3"><span class="step-circle">3</span><span>3. 优化</span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>将要执行的安全项目</span>
+              <span style="font-size:12px;font-weight:400;color:var(--text-secondary);">不会改动：内存完整性、BIOS 设置</span>
+            </div>
+            <div class="opt-grid" id="oc-items">
+              <div class="opt-item" data-idx="0"><span class="opt-item-name">卓越性能电源计划</span><span class="opt-status">☑️</span></div>
+              <div class="opt-item" data-idx="1"><span class="opt-item-name">游戏模式</span><span class="opt-status">☑️</span></div>
+              <div class="opt-item" data-idx="2"><span class="opt-item-name">硬件加速 GPU 计划</span><span class="opt-status">☑️</span></div>
+              <div class="opt-item" data-idx="3"><span class="opt-item-name">关闭后台录制（保留 Game Bar）</span><span class="opt-status">☑️</span></div>
+              <div class="opt-item" data-idx="4"><span class="opt-item-name">关闭鼠标加速</span><span class="opt-status">☑️</span></div>
+              <div class="opt-item" data-idx="5"><span class="opt-item-name">游戏时勿扰</span><span class="opt-status">☑️</span></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <span style="font-size:13px;color:var(--text-secondary);">优化前会自动存档，可随时还原</span>
+              <div style="display:flex;gap:10px;">
+                <button class="btn btn-secondary" id="btn-oc-reset" style="display:none;">重新演示</button>
+                <button class="btn btn-primary" id="btn-oc-start">开始优化</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="oc-result" style="display:none;">
+            <div class="card-title">
+              <span>优化结果对比</span>
+              <span class="badge badge-green">优化前 68 → 优化后 <span id="oc-score-anim">68</span> 分</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:14px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;">
+                  <span>处理器跑分（越高越好）</span><strong>39,800 → 41,200</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill" id="oc-bar-before-score" style="width:78%;background:var(--text-tertiary);"></div></div>
+                <div class="bar-track"><div class="bar-fill" id="oc-bar-after-score" style="width:0%;background:var(--green);"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;">
+                  <span>最高温度（越低越凉快）</span><strong>82℃ → 76℃</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill" id="oc-bar-before-temp" style="width:82%;background:var(--orange);"></div></div>
+                <div class="bar-track"><div class="bar-fill" id="oc-bar-after-temp" style="width:0%;background:var(--accent);"></div></div>
+              </div>
+            </div>
+            <div style="font-size:13px;color:var(--green);font-weight:600;">✅ 已自动创建存档：一键优化 · 今天 17:10</div>
+          </div>
+        </section>
+
+        <!-- 3. 卡顿排查 -->
+        <section class="page" id="page-stutter">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">卡顿排查</h1>
+              <p class="page-desc">帧数很高但还是卡？多数是显卡驱动和着色器缓存的问题</p>
+            </div>
+            <span class="demo-tag">示例数据</span>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>卡顿原因快速扫描</span>
+              <div style="display:flex;gap:10px;">
+                <button class="btn btn-primary" id="btn-stutter-scan">开始排查</button>
+                <button class="btn btn-secondary" id="btn-clean-shader">一键清理着色器缓存</button>
+              </div>
+            </div>
+            <div class="issue-list" id="stutter-list">
+              <div style="color:var(--text-secondary);padding:16px 4px;text-align:center;" id="stutter-placeholder">点击右上角“开始排查”，将逐项检查着色器缓存、显卡驱动与双芯片调度状态</div>
+            </div>
+          </div>
+
+          <div class="card" style="background:var(--card-subtle);color:var(--text-secondary);">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px;">最低帧对比记录 · 后续版本推出</div>
+                <div style="font-size:13px;">将在后续版本支持游戏中记录 1% low（最卡那一刻的帧数），直观对比排查前后差异</div>
+              </div>
+              <span class="badge badge-gray">敬请期待</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Windows 优化 -->
+        <section class="page" id="page-windows">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Windows 优化</h1>
+              <p class="page-desc">不做“玄学优化”，只保留实测有效且可随时还原的官方设置</p>
+            </div>
+            <span class="demo-tag">示例数据</span>
+          </div>
+
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;">
+            <div>
+              <div class="setting-title">专家模式总开关 <span class="badge badge-orange">与处理器调优及设置联动</span></div>
+              <div class="setting-sub">开启后才允许改动“内存完整性”“杀毒排除”等影响系统安全性的设置；绝不禁用双芯片 X3D 依赖的核心停放</div>
+            </div>
+            <label class="switch"><input type="checkbox" class="expert-sync-toggle" /><span class="slider-round"></span></label>
+          </div>
+
+          <div class="card">
+            <div class="card-title">显示</div>
+            <div class="setting-row">
+              <div><div class="setting-title">显示器刷新率 <span class="badge badge-blue" id="monitor-model-badge">ROG PG27AQDM · 最高 240Hz</span></div><div class="setting-sub">根据扫描到的显示器型号与最大刷新率自动列出可选档位，推荐选最高</div></div>
+              <select class="apple-select" id="refresh-rate-select"></select>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">显示线接口防插错检查 <span class="badge badge-green">已接独显 ✅</span></div><div class="setting-sub">确认显示器连接在 RTX 4090 接口上，没有误插在主板核显口</div></div>
+              <span class="badge badge-green">正常</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">可变刷新率（G-SYNC / FreeSync） <span class="badge badge-green">极低风险</span></div><div class="setting-sub">减少画面撕裂与轻微卡顿，让游戏观感更顺滑</div></div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">性能</div>
+            <div class="setting-row">
+              <div><div class="setting-title">卓越性能电源计划 <span class="badge badge-green">极低风险</span></div><div class="setting-sub">减少处理器打游戏时自动降频或休眠带来的延迟</div></div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">后台应用与开机自启建议 <span class="badge badge-blue">低风险</span></div><div class="setting-sub">限制不必要的后台程序占用处理器与内存资源</div></div>
+              <label class="switch"><input type="checkbox" /><span class="slider-round"></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">游戏</div>
+            <div class="setting-row">
+              <div><div class="setting-title">游戏指定使用独立显卡（RTX 4090） <span class="badge badge-green">极低风险</span></div><div class="setting-sub">在 Windows 图形设置中强制游戏使用独显，防止误跑到核显</div></div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">Windows 游戏模式 <span class="badge badge-green">极低风险</span></div><div class="setting-sub">告诉系统正在打游戏，把资源优先分配给游戏窗口</div></div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">硬件加速 GPU 计划（HAGS） <span class="badge badge-blue">低风险</span></div><div class="setting-sub">让 RTX 4090 自己管理部分画面调度，帧生成功能必须开启</div></div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">窗口化游戏优化 / 全屏优化 <span class="badge badge-green">极低风险</span></div><div class="setting-sub">减少无边框窗口化游玩时的画面卡顿和输入延迟</div></div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">关闭后台录制（Game DVR） <span class="badge badge-green">极低风险</span></div><div class="setting-sub">关掉悄悄录屏，双芯片 X3D 会保留 Xbox Game Bar 以确保核心调度正常</div></div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">游戏时勿扰模式 <span class="badge badge-green">极低风险</span></div><div class="setting-sub">游玩期间屏蔽系统右下角弹窗通知，防止游戏意外切出</div></div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">输入与外观</div>
+            <div class="setting-row">
+              <div><div class="setting-title">关闭鼠标“提高指针精确度” <span class="badge badge-green">极低风险</span></div><div class="setting-sub">去掉系统鼠标加速，让竞技游戏里的准星移动更跟手</div></div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">精简系统视觉效果 <span class="badge badge-green">极低风险</span></div><div class="setting-sub">关闭多余的窗口动画与阴影，让桌面响应更干脆</div></div>
+              <label class="switch"><input type="checkbox" /><span class="slider-round"></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">系统健康</div>
+            <div class="setting-row">
+              <div><div class="setting-title">虚拟内存（页面文件）自动管理 <span class="badge badge-green">极低风险</span></div><div class="setting-sub">保持系统自动管理虚拟内存，防止大型游戏因误关虚拟内存而闪退</div></div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">Windows 系统版本检查 <span class="badge badge-green">24H2 (26100) ✅</span></div><div class="setting-sub">已包含微软官方锐龙性能优化补丁</div></div>
+              <span class="badge badge-green">最新</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-title">游戏盘空间与类型检查 <span class="badge badge-green">NVMe 固态 ✅</span></div><div class="setting-sub">剩余空间 620GB，读写正常，无机械盘或满盘卡顿风险</div></div>
+              <span class="badge badge-green">健康</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">安全（专家）</div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">阻止 Windows 自动替换显卡驱动 <span class="badge badge-blue">低风险</span></div>
+                <div class="setting-sub">防止系统更新偷偷换掉回退好的稳定版显卡驱动（需开启专家模式）</div>
+              </div>
+              <label class="switch"><input type="checkbox" class="expert-item-toggle" disabled /><span class="slider-round"></span></label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">游戏目录加入杀毒扫描排除 <span class="badge badge-orange">中风险</span></div>
+                <div class="setting-sub">减少加载游戏和编译着色器时的扫描卡顿，但会降低对应目录的防毒保护</div>
+              </div>
+              <label class="switch"><input type="checkbox" class="expert-item-toggle" disabled /><span class="slider-round"></span></label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">内存完整性 / 基于虚拟化的安全（VBS） <span class="badge badge-orange">中风险</span></div>
+                <div class="setting-sub">关闭后能提升一些游戏帧数，但会降低系统安全性；需先开启顶部“专家模式”才可操作</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="vbs-toggle" checked disabled /><span class="slider-round"></span></label>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn btn-secondary" id="btn-show-hidden-amd">显示隐藏的 AMD 电源选项</button>
+          </div>
+        </section>
+
+        <!-- 5. 处理器调优 -->
+        <section class="page" id="page-cpu">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">处理器调优</h1>
+              <p class="page-desc">针对 9950X3D 双芯片与微星 X670E 主板的专属方案</p>
+            </div>
+            <span class="demo-tag">示例数据</span>
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <div class="segmented" id="cpu-mode-seg">
+              <button class="seg-btn active" data-mode="simple">简单</button>
+              <button class="seg-btn" data-mode="expert">专家</button>
+            </div>
+          </div>
+
+          <!-- 简单模式 -->
+          <div id="cpu-simple-panel">
+            <div class="card">
+              <div class="card-title">场景模式选择</div>
+              <div class="grid-3">
+                <div class="scene-card" data-scene="quiet">
+                  <div class="scene-title">静音模式</div>
+                  <div class="scene-desc">压低功耗与风扇噪音，适合深夜轻度游戏或挂机</div>
+                </div>
+                <div class="scene-card" data-scene="balanced">
+                  <div class="scene-title">均衡模式</div>
+                  <div class="scene-desc">日常办公与游戏兼顾，温度和性能保持平稳</div>
+                </div>
+                <div class="scene-card active" data-scene="game">
+                  <div class="scene-title">游戏模式</div>
+                  <div class="scene-desc">配合水冷适当放宽供电，优先保证大缓存核心高频运行</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>“降温不降性能”推荐预设</span>
+                <span class="badge badge-blue">第二阶段功能</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+                <div style="color:var(--text-secondary);font-size:13.5px;">针对热门型号预先调好的功耗与降压组合（例如 9700X 锁 105W 降压，降温约 22℃ 且跑分基本不变）</div>
+                <button class="btn btn-secondary" onclick="showToast('已套用示例预设（第二阶段功能预览）')">预览套用效果</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 专家模式 -->
+          <div id="cpu-expert-panel" style="display:none;">
+            <div class="notice-yellow">⚠️ 检测到微星主板 + X3D 处理器：BIOS 里的 Kombo Strike 和自动分核负压二选一，不要叠加。</div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>PBO 精准频率提升参数</span>
+                <span class="badge badge-orange">第三阶段功能</span>
+              </div>
+              <div class="grid-2" style="margin-bottom:0;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-weight:600;"><span>功耗墙上限</span><span id="val-ppt">200 W</span></div>
+                  <input type="range" class="range-slider" id="slider-ppt" min="105" max="230" step="5" value="200" />
+                  <div class="setting-sub">限制处理器最大能吃多少瓦电，水冷可适当放宽</div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-weight:600;"><span>最高频率上调</span><span id="val-boost">+100 MHz</span></div>
+                  <input type="range" class="range-slider" id="slider-boost" min="0" max="200" step="100" value="100" />
+                  <div class="setting-sub">允许自动加速往上多跑 0、+100 或 +200 MHz</div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-weight:600;"><span>倍率 Scalar</span><span id="val-scalar">4X</span></div>
+                  <input type="range" class="range-slider" id="slider-scalar" min="1" max="10" step="1" value="4" />
+                  <div class="setting-sub">决定自动加速时的激进程度，一般推荐 1X–5X</div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-weight:600;"><span>温度墙上限</span><span id="val-tjmax">89 ℃</span></div>
+                  <input type="range" class="range-slider" id="slider-tjmax" min="75" max="95" step="1" value="89" />
+                  <div class="setting-sub">达到这个温度后自动收紧频率，保护硬件安全</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>自动分核负压（9950X3D · 16 核分组调优）</span>
+                <span class="badge badge-orange">第三阶段功能</span>
+              </div>
+
+              <div class="ccd-label">CCD0 · 带 3D 大缓存（核心 0–7）</div>
+              <div class="core-grid" id="ccd0-grid"></div>
+
+              <div class="ccd-label">CCD1 · 普通（核心 8–15）</div>
+              <div class="core-grid" id="ccd1-grid"></div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap;">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn btn-primary" id="btn-co-tune">开始自动寻优（演示）</button>
+                  <button class="btn btn-secondary" id="btn-co-verify">生效检查</button>
+                  <button class="btn btn-secondary" id="btn-co-bios">查看写入 BIOS 教程</button>
+                </div>
+                <div id="co-result-text" style="font-size:13px;font-weight:600;color:var(--green);"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. 实时监控 -->
+        <section class="page" id="page-monitor">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">实时监控</h1>
+              <p class="page-desc">每秒刷新处理器温度、功耗、16 核实时频率与内存同步状态</p>
+            </div>
+            <span class="demo-tag">示例数据</span>
+          </div>
+
+          <div class="grid-4">
+            <div class="stat-card">
+              <div class="stat-label">处理器温度</div>
+              <div class="stat-value" id="mon-cpu-temp">58.4 ℃</div>
+              <div class="stat-sub">水冷散热正常</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">处理器功耗</div>
+              <div class="stat-value" id="mon-cpu-power">118.2 W</div>
+              <div class="stat-sub">上限 200 W</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">显卡温度</div>
+              <div class="stat-value" id="mon-gpu-temp">52.0 ℃</div>
+              <div class="stat-sub">RTX 4090</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">内存频率</div>
+              <div class="stat-value" style="font-size:20px;">6000 MT/s</div>
+              <div class="stat-sub" style="color:var(--green);font-weight:600;">1:1 同步 ✅（3000MHz）</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>16 核实时频率</span>
+              <span style="font-size:12px;font-weight:400;color:var(--text-secondary);">深蓝：CCD0（带 3D 大缓存） · 浅蓝：CCD1（普通）</span>
+            </div>
+            <div class="freq-bars" id="freq-bars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">最近 60 秒处理器温度曲线</div>
+            <svg id="temp-chart" viewBox="0 0 760 130" style="width:100%;height:130px;display:block;"></svg>
+          </div>
+        </section>
+
+        <!-- 7. 存档与还原 -->
+        <section class="page" id="page-backup">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">存档与还原</h1>
+              <p class="page-desc">每次修改前都会自动留底，随时退回到任意时间点或初始状态</p>
+            </div>
+            <span class="demo-tag">示例数据</span>
+          </div>
+
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <span style="font-weight:600;">安全守护状态：</span>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;font-weight:600;">
+              <span>开机守护 ✅ 已开启</span>
+              <span>开机生效检查 ✅ 已开启</span>
+              <span>Windows 系统还原点 ✅</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">存档时间线（点击条目展开修改详情）</div>
+
+            <div class="timeline-item open">
+              <div class="timeline-top" onclick="this.parentElement.classList.toggle('open')">
+                <div>
+                  <div style="font-weight:600;">一键优化 · 今天 17:10 <span class="badge badge-blue">改了 6 项</span></div>
+                  <div class="setting-sub">电源计划、游戏模式、HAGS、后台录制、鼠标加速、勿扰</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); confirmRestore('一键优化 · 今天 17:10')">还原</button>
+              </div>
+              <div class="timeline-detail">
+                <div class="diff-row"><span>电源计划</span><span>平衡 → 卓越性能</span></div>
+                <div class="diff-row"><span>后台录制（Game DVR）</span><span>开启 → 关闭（保留 Game Bar）</span></div>
+                <div class="diff-row"><span>鼠标“提高指针精确度”</span><span>开启 → 关闭</span></div>
+                <div class="diff-row"><span>游戏模式 / 硬件加速 GPU 计划 / 勿扰</span><span>默认 → 已开启</span></div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-top" onclick="this.parentElement.classList.toggle('open')">
+                <div>
+                  <div style="font-weight:600;">清理着色器缓存 · 今天 17:05 <span class="badge badge-gray">改了 1 项</span></div>
+                  <div class="setting-sub">清理前自动保存的状态快照</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); confirmRestore('清理着色器缓存 · 今天 17:05')">还原</button>
+              </div>
+              <div class="timeline-detail">
+                <div class="diff-row"><span>NVIDIA 着色器缓存</span><span>4.2 GB → 已清空待重建</span></div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-top" onclick="this.parentElement.classList.toggle('open')">
+                <div>
+                  <div style="font-weight:600;">🔒 初始版本 · 首次打开软件时 <span class="badge badge-green">永久保留，不能删除</span></div>
+                  <div class="setting-sub">首次启动软件自动记录的原始系统状态</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); confirmRestore('初始版本 · 首次打开软件时')">还原</button>
+              </div>
+              <div class="timeline-detail">
+                <div class="diff-row"><span>电源计划</span><span>Windows 默认平衡</span></div>
+                <div class="diff-row"><span>后台录制 / 鼠标加速 / 内存完整性</span><span>全部保持出厂初始设置</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. 设置 -->
+        <section class="page" id="page-settings">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">设置</h1>
+              <p class="page-desc">外观主题、语言偏好与安全选项</p>
+            </div>
+            <span class="demo-tag">示例数据</span>
+          </div>
+
+          <div class="card">
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">外观</div>
+                <div class="setting-sub">默认跟随系统自动切换浅色和深色</div>
+              </div>
+              <div class="segmented" id="theme-seg">
+                <button class="seg-btn active" data-theme-choice="system">跟随系统</button>
+                <button class="seg-btn" data-theme-choice="light">浅色</button>
+                <button class="seg-btn" data-theme-choice="dark">深色</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">语言</div>
+                <div class="setting-sub">第一版以简体中文为主</div>
+              </div>
+              <div class="segmented">
+                <button class="seg-btn active">简体中文</button>
+                <button class="seg-btn" disabled style="opacity:0.45;cursor:not-allowed;">English（后续版本）</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">开机自动启动</div>
+                <div class="setting-sub">开机后自动检查处理器的降压与调度设置是否正常生效</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider-round"></span></label>
+            </div>
+
+            <div class="setting-row">
+              <div style="flex:1;padding-right:24px;">
+                <div class="setting-title">温度保护阈值：<span id="val-protect-temp" style="color:var(--accent);">95 ℃</span></div>
+                <div class="setting-sub">当处理器持续超过这个温度时，自动下调性能档位保护硬件</div>
+                <input type="range" class="range-slider" id="slider-protect-temp" min="80" max="100" step="1" value="95" />
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">专家模式</div>
+                <div class="setting-sub">解锁 PBO、自动分核负压与系统安全开关（与 Windows 优化、处理器调优页联动）</div>
+              </div>
+              <label class="switch"><input type="checkbox" class="expert-sync-toggle" /><span class="slider-round"></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">关于</div>
+            <div style="color:var(--text-secondary);font-size:13.5px;line-height:1.8;">
+              <div><strong>锐调 RuiTune · 界面样稿 v0.1</strong></div>
+              <div>作者：孙小强 · 免费软件 · 适用于 AMD 锐龙处理器</div>
+              <div style="font-size:12.5px;color:var(--text-tertiary);">当前文件仅用于确认界面风格与操作流程，不读取或修改真实系统设置</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 弹窗 -->
+    <div class="modal-backdrop" id="modal-backdrop">
+      <div class="modal-box">
+        <div class="modal-title" id="modal-title">提示</div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="modal-cancel">取消</button>
+          <button class="btn btn-primary" id="modal-confirm">确认</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    // 主题切换
+    const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
+    let themeChoice = 'system';
+
+    function applyTheme() {
+      const isDark = themeChoice === 'dark' || (themeChoice === 'system' && mediaDark.matches);
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    }
+    mediaDark.addEventListener('change', applyTheme);
+    applyTheme();
+
+    document.querySelectorAll('#theme-seg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#theme-seg .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        themeChoice = btn.dataset.themeChoice;
+        applyTheme();
+      });
+    });
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    // 弹窗
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const modalCancel = document.getElementById('modal-cancel');
+    const modalConfirm = document.getElementById('modal-confirm');
+    let modalConfirmCb = null;
+    let modalCancelCb = null;
+
+    function openModal({ title, html, confirmText = '确认', cancelText = '取消', danger = false, hideCancel = false, onConfirm, onCancel }) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modalConfirm.textContent = confirmText;
+      modalCancel.textContent = cancelText;
+      modalCancel.style.display = hideCancel ? 'none' : 'inline-flex';
+      modalConfirm.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary');
+      modalConfirmCb = onConfirm || null;
+      modalCancelCb = onCancel || null;
+      modalBackdrop.classList.add('show');
+    }
+    function closeModal() { modalBackdrop.classList.remove('show'); }
+    modalCancel.addEventListener('click', () => { closeModal(); if (modalCancelCb) modalCancelCb(); });
+    modalConfirm.addEventListener('click', () => { closeModal(); if (modalConfirmCb) modalConfirmCb(); });
+
+    // 导航切换
+    const navItems = document.querySelectorAll('.nav-item');
+    const pages = document.querySelectorAll('.page');
+    function switchPage(pageId) {
+      navItems.forEach(n => n.classList.toggle('active', n.dataset.page === pageId));
+      pages.forEach(p => p.classList.toggle('active', p.id === 'page-' + pageId));
+      document.getElementById('main-area').scrollTop = 0;
+      if (pageId === 'home') animateHomeRing(currentHomeScore);
+    }
+    navItems.forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.page)));
+
+    // 1. 首页评分圆环
+    let currentHomeScore = 68;
+    const ringCircumference = 2 * Math.PI * 70;
+    let ringAnimFrame = null;
+
+    function animateHomeRing(targetScore) {
+      cancelAnimationFrame(ringAnimFrame);
+      const ringFg = document.getElementById('home-ring-fg');
+      const scoreEl = document.getElementById('home-score-num');
+      const summaryEl = document.getElementById('home-score-summary');
+      const start = performance.now();
+      const duration = 750;
+
+      ringFg.style.stroke = targetScore >= 80 ? 'var(--green)' : 'var(--orange)';
+      summaryEl.textContent = targetScore >= 80 ? '系统关键游戏设置已就绪（BIOS EXPO 待开启）' : '还有 5 项可以优化';
+
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(targetScore * eased);
+        scoreEl.textContent = val;
+        const offset = ringCircumference * (1 - (targetScore * eased) / 100);
+        ringFg.style.strokeDashoffset = offset;
+        if (t < 1) ringAnimFrame = requestAnimationFrame(step);
+      }
+      ringAnimFrame = requestAnimationFrame(step);
+    }
+    animateHomeRing(68);
+
+    document.getElementById('btn-goto-oneclick').addEventListener('click', () => switchPage('oneclick'));
+    document.getElementById('btn-msi-expo').addEventListener('click', () => {
+      openModal({
+        title: '微星 X670E 开启内存 EXPO 教程（示意）',
+        hideCancel: true,
+        confirmText: '我知道了',
+        html: `
+          <ol>
+            <li>重启电脑时连续按 <strong>Delete</strong> 键进入微星 Click BIOS 界面。</li>
+            <li>按 <strong>F7</strong> 切换到高级模式（或直接在首页左上角），找到 <strong>OC → A-XMP / EXPO</strong>，将它切换为 <strong>开启（Profile 1）</strong>，让内存从 4800 恢复到标称 6000。</li>
+            <li>按 <strong>F10</strong> 保存并重启电脑即可生效。</li>
+          </ol>
+          <p style="font-size:12.5px;color:var(--text-tertiary);margin-top:8px;">注：具体菜单名称与配图以实际主板的真机截图为准。</p>
+        `
+      });
+    });
+
+    // 2. 一键优化演示
+    let ocRunning = false;
+    let ocTimers = [];
+    const ocItems = Array.from(document.querySelectorAll('#oc-items .opt-item'));
+
+    function resetOneClick() {
+      ocTimers.forEach(clearTimeout);
+      ocTimers = [];
+      ocRunning = false;
+      ocItems.forEach(item => item.querySelector('.opt-status').innerHTML = '☑️');
+      document.getElementById('oc-result').style.display = 'none';
+      document.getElementById('oc-bar-after-score').style.width = '0%';
+      document.getElementById('oc-bar-after-temp').style.width = '0%';
+      document.getElementById('oc-line-2').classList.remove('done');
+      document.getElementById('oc-step-3').className = 'step-node current';
+      document.getElementById('oc-step-3').querySelector('.step-circle').textContent = '3';
+      document.getElementById('btn-oc-start').disabled = false;
+      document.getElementById('btn-oc-reset').style.display = 'none';
+    }
+
+    document.getElementById('btn-oc-reset').addEventListener('click', resetOneClick);
+    document.getElementById('btn-oc-start').addEventListener('click', () => {
+      if (ocRunning) return;
+      ocRunning = true;
+      document.getElementById('btn-oc-start').disabled = true;
+
+      ocItems.forEach((item, i) => {
+        const t1 = setTimeout(() => {
+          item.querySelector('.opt-status').innerHTML = '<span class="spinner"></span>';
+        }, i * 600);
+        const t2 = setTimeout(() => {
+          item.querySelector('.opt-status').textContent = '✅';
+        }, i * 600 + 500);
+        ocTimers.push(t1, t2);
+      });
+
+      const finishTimer = setTimeout(() => {
+        ocRunning = false;
+        currentHomeScore = 92;
+        document.getElementById('oc-line-2').classList.add('done');
+        document.getElementById('oc-step-3').className = 'step-node done';
+        document.getElementById('oc-step-3').querySelector('.step-circle').textContent = '✓';
+        document.getElementById('oc-result').style.display = 'block';
+        document.getElementById('btn-oc-reset').style.display = 'inline-flex';
+        setTimeout(() => {
+          document.getElementById('oc-bar-after-score').style.width = '88%';
+          document.getElementById('oc-bar-after-temp').style.width = '76%';
+        }, 60);
+        let s = 68;
+        const scoreIv = setInterval(() => {
+          s += 2;
+          if (s >= 92) { s = 92; clearInterval(scoreIv); }
+          document.getElementById('oc-score-anim').textContent = s;
+        }, 28);
+        showToast('一键优化完成，已创建自动存档');
+      }, ocItems.length * 600 + 150);
+      ocTimers.push(finishTimer);
+    });
+
+    // 3. 卡顿排查
+    const stutterFindings = [
+      { dot: 'dot-orange', text: '着色器缓存占用 4.2GB（建议清理后重新预热）', badge: '建议清理', cls: 'badge-orange' },
+      { dot: 'dot-orange', text: '显卡驱动版本：566.xx（示例，玩家口碑一般）', btn: '查看回退教程' },
+      { dot: 'dot-green', text: '内存双通道运行正常 ✅', badge: '正常', cls: 'badge-green' },
+      { dot: 'dot-green', text: '内存与处理器 1:1 同步正常（3000MHz） ✅', badge: '正常', cls: 'badge-green' },
+      { dot: 'dot-orange', text: '后台录制（Game DVR）处于开启状态 ⚠️', badge: '建议关闭', cls: 'badge-orange' },
+      { dot: 'dot-green', text: 'X3D 专用调度驱动运行正常 ✅', badge: '正常', cls: 'badge-green' }
+    ];
+    let shaderCleaned = false;
+
+    document.getElementById('btn-stutter-scan').addEventListener('click', () => {
+      const list = document.getElementById('stutter-list');
+      list.innerHTML = '<div style="padding:12px 4px;color:var(--text-secondary);display:flex;align-items:center;gap:10px;"><span class="spinner"></span><span>正在扫描着色器缓存、驱动与调度状态…</span></div>';
+      stutterFindings.forEach((f, idx) => {
+        setTimeout(() => {
+          if (idx === 0) list.innerHTML = '';
+          const row = document.createElement('div');
+          row.className = 'issue-row';
+          const right = f.btn
+            ? `<button class="btn btn-secondary btn-sm" id="btn-driver-guide">${f.btn}</button>`
+            : `<span class="badge ${f.cls}">${f.badge}</span>`;
+          row.innerHTML = `<div class="issue-left"><span class="dot ${f.dot}"></span><span>${f.text}</span></div>${right}`;
+          list.appendChild(row);
+          if (f.btn) {
+            document.getElementById('btn-driver-guide').addEventListener('click', () => {
+              openModal({
+                title: '显卡驱动回退稳定版教程（示意）',
+                hideCancel: true,
+                confirmText: '我知道了',
+                html: `<ol><li>先在软件里创建一个还原存档。</li><li>使用官方卸载工具或 DDU 在安全模式下干净卸载当前驱动。</li><li>安装社区口碑稳定的老版本驱动，进游戏重新预热着色器即可。</li></ol>`
+              });
+            });
+          }
+        }, 320 * (idx + 1));
+      });
+    });
+
+    document.getElementById('btn-clean-shader').addEventListener('click', () => {
+      openModal({
+        title: '清理着色器缓存',
+        confirmText: '清理',
+        html: '清理前会自动存档。清理后首次进游戏可能稍卡，请进训练场或大厅预热几分钟。确认清理 4.2GB 着色器缓存吗？',
+        onConfirm: () => {
+          shaderCleaned = true;
+          showToast('已清理 4.2GB 着色器缓存');
+          const firstRow = document.querySelector('#stutter-list .issue-row');
+          if (firstRow) {
+            firstRow.querySelector('.dot').className = 'dot dot-green';
+            firstRow.querySelector('span:last-child').textContent = '已清理 4.2GB 着色器缓存，请进游戏预热几分钟';
+            firstRow.querySelector('.badge').className = 'badge badge-green';
+            firstRow.querySelector('.badge').textContent = '已清理';
+          }
+        }
+      });
+    });
+
+    // 4 & 5 & 8. 专家模式三处联动
+    let expertMode = false;
+    const expertCheckboxes = document.querySelectorAll('.expert-sync-toggle');
+    const expertItemToggles = document.querySelectorAll('.expert-item-toggle');
+    const vbsToggle = document.getElementById('vbs-toggle');
+
+    function setExpertMode(val) {
+      expertMode = val;
+      expertCheckboxes.forEach(cb => cb.checked = val);
+      expertItemToggles.forEach(cb => cb.disabled = !val);
+      vbsToggle.disabled = !val;
+      setCpuMode(val ? 'expert' : 'simple', false);
+    }
+
+    expertCheckboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        setExpertMode(cb.checked);
+        showToast(cb.checked ? '已开启专家模式' : '已切换回简单模式');
+      });
+    });
+
+    vbsToggle.addEventListener('change', () => {
+      if (!vbsToggle.checked) {
+        openModal({
+          title: '关闭内存完整性（VBS）安全提示',
+          danger: true,
+          confirmText: '确认关闭',
+          html: '关闭“内存完整性”能提升部分游戏的帧数，但会降低系统防篡改的安全性。确定要关闭吗？',
+          onConfirm: () => showToast('已关闭内存完整性（示例）'),
+          onCancel: () => { vbsToggle.checked = true; }
+        });
+      }
+    });
+
+    document.getElementById('btn-show-hidden-amd').addEventListener('click', () => {
+      showToast('已显示：异类线程调度、最小处理器状态');
+    });
+
+    // 显示器刷新率下拉菜单（根据扫描到的型号和最大刷新率生成）
+    const scannedMonitor = {
+      model: 'ROG PG27AQDM',
+      maxHz: 240,
+      supportedHz: [240, 165, 144, 120, 60],
+      currentHz: 144
+    };
+    const refreshSelect = document.getElementById('refresh-rate-select');
+    document.getElementById('monitor-model-badge').textContent = `${scannedMonitor.model} · 最高 ${scannedMonitor.maxHz}Hz`;
+    scannedMonitor.supportedHz.forEach(hz => {
+      const opt = document.createElement('option');
+      opt.value = hz;
+      opt.textContent = hz === scannedMonitor.maxHz ? `${hz} Hz（最高 · 推荐）` : `${hz} Hz`;
+      if (hz === scannedMonitor.currentHz) opt.selected = true;
+      refreshSelect.appendChild(opt);
+    });
+    refreshSelect.addEventListener('change', () => {
+      const hz = parseInt(refreshSelect.value, 10);
+      scannedMonitor.currentHz = hz;
+      document.getElementById('home-monitor-val').textContent = `${scannedMonitor.model} · 当前 ${hz}Hz / 最高 ${scannedMonitor.maxHz}Hz · 已接独显接口 ✅`;
+      showToast(`已将 ${scannedMonitor.model} 刷新率切换为 ${hz} Hz（示例）`);
+    });
+
+    // 5. 处理器调优
+    function setCpuMode(mode, syncGlobal = true) {
+      document.querySelectorAll('#cpu-mode-seg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.getElementById('cpu-simple-panel').style.display = mode === 'simple' ? 'block' : 'none';
+      document.getElementById('cpu-expert-panel').style.display = mode === 'expert' ? 'block' : 'none';
+      if (syncGlobal) {
+        expertMode = mode === 'expert';
+        expertCheckboxes.forEach(cb => cb.checked = expertMode);
+        expertItemToggles.forEach(cb => cb.disabled = !expertMode);
+        vbsToggle.disabled = !expertMode;
+      }
+    }
+
+    document.querySelectorAll('#cpu-mode-seg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => setCpuMode(btn.dataset.mode, true));
+    });
+
+    document.querySelectorAll('.scene-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.scene-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        showToast('已切换到：' + card.querySelector('.scene-title').textContent);
+      });
+    });
+
+    document.getElementById('slider-ppt').addEventListener('input', e => document.getElementById('val-ppt').textContent = e.target.value + ' W');
+    document.getElementById('slider-boost').addEventListener('input', e => document.getElementById('val-boost').textContent = '+' + e.target.value + ' MHz');
+    document.getElementById('slider-scalar').addEventListener('input', e => document.getElementById('val-scalar').textContent = e.target.value + 'X');
+    document.getElementById('slider-tjmax').addEventListener('input', e => document.getElementById('val-tjmax').textContent = e.target.value + ' ℃');
+
+    const initialOffsets = [-18,-20,-16,-22,-19,-15,-21,-17,-24,-26,-22,-25,-28,-24,-23,-27];
+    const ccd0Grid = document.getElementById('ccd0-grid');
+    const ccd1Grid = document.getElementById('ccd1-grid');
+
+    function renderCores() {
+      ccd0Grid.innerHTML = '';
+      ccd1Grid.innerHTML = '';
+      initialOffsets.forEach((val, idx) => {
+        const cell = document.createElement('div');
+        cell.className = 'core-cell';
+        cell.id = 'core-cell-' + idx;
+        cell.innerHTML = `<div class="core-id">核心 ${idx}</div><div class="core-val">${val}</div>`;
+        (idx < 8 ? ccd0Grid : ccd1Grid).appendChild(cell);
+      });
+    }
+    renderCores();
+
+    let coRunning = false;
+    document.getElementById('btn-co-tune').addEventListener('click', () => {
+      if (coRunning) return;
+      coRunning = true;
+      document.getElementById('co-result-text').textContent = '正在逐核试探稳定极限并跑 5 轮验证…';
+      document.getElementById('co-result-text').style.color = 'var(--accent)';
+      for (let i = 0; i < 16; i++) {
+        const cell = document.getElementById('core-cell-' + i);
+        cell.classList.remove('passed');
+        setTimeout(() => {
+          cell.classList.add('testing');
+          const nextVal = -(15 + Math.floor(Math.random() * 16));
+          cell.querySelector('.core-val').textContent = nextVal;
+          setTimeout(() => {
+            cell.classList.remove('testing');
+            cell.classList.add('passed');
+          }, 180);
+        }, i * 140);
+      }
+      setTimeout(() => {
+        coRunning = false;
+        document.getElementById('co-result-text').style.color = 'var(--green)';
+        document.getElementById('co-result-text').textContent = '体质评分：中上（示例） · 5 轮验证全部通过';
+        showToast('自动分核负压演示完成');
+      }, 16 * 140 + 260);
+    });
+
+    document.getElementById('btn-co-verify').addEventListener('click', () => {
+      showToast('✅ 所有核心数值已生效');
+    });
+    document.getElementById('btn-co-bios').addEventListener('click', () => {
+      openModal({
+        title: '将分核负压数值写入微星 BIOS（示意）',
+        hideCancel: true,
+        confirmText: '我知道了',
+        html: `
+          <ol>
+            <li>记下上面 16 个核心测出的最稳负压数值。</li>
+            <li>重启按 Delete 进入微星 BIOS，进入 <strong>OC → Advanced CPU Configuration → AMD Overclocking → Precision Boost Overdrive</strong>。</li>
+            <li>将 PBO 设为 <strong>Advanced</strong>，进入 <strong>Curve Optimizer</strong> 选 <strong>Per Core</strong>，依次填入对应核心的 Negative 数值后按 F10 保存。</li>
+          </ol>
+        `
+      });
+    });
+
+    // 6. 实时监控
+    const freqBarsEl = document.getElementById('freq-bars');
+    for (let i = 0; i < 16; i++) {
+      const col = document.createElement('div');
+      col.className = 'freq-col';
+      col.innerHTML = `
+        <div class="freq-val" id="fval-${i}">5.2</div>
+        <div class="freq-track"><div class="freq-fill" id="ffill-${i}" style="height:75%;background:${i < 8 ? 'var(--ccd0-bar)' : 'var(--ccd1-bar)'};"></div></div>
+        <div class="freq-name">${i}</div>
+      `;
+      freqBarsEl.appendChild(col);
+    }
+
+    const tempHistory = Array.from({ length: 60 }, (_, i) => 56 + Math.sin(i / 5) * 3 + Math.random() * 2);
+
+    function drawTempChart() {
+      const svg = document.getElementById('temp-chart');
+      const w = 760, h = 130, pad = 16;
+      const minT = 40, maxT = 90;
+      const pts = tempHistory.map((t, i) => {
+        const x = pad + (i / 59) * (w - pad * 2);
+        const y = h - pad - ((t - minT) / (maxT - minT)) * (h - pad * 2);
+        return [x.toFixed(1), y.toFixed(1)];
+      });
+      const linePath = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0] + ',' + p[1]).join(' ');
+      const areaPath = linePath + ` L${pts[pts.length - 1][0]},${h - pad} L${pts[0][0]},${h - pad} Z`;
+      svg.innerHTML = `
+        <line x1="${pad}" y1="${pad}" x2="${w - pad}" y2="${pad}" stroke="var(--border)" stroke-dasharray="4 4"/>
+        <line x1="${pad}" y1="${h / 2}" x2="${w - pad}" y2="${h / 2}" stroke="var(--border)" stroke-dasharray="4 4"/>
+        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="var(--border)"/>
+        <path d="${areaPath}" fill="var(--accent-soft)"/>
+        <path d="${linePath}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      `;
+    }
+
+    function updateMonitor() {
+      const cpuTemp = (56 + Math.random() * 6).toFixed(1);
+      const cpuPower = (108 + Math.random() * 24).toFixed(1);
+      const gpuTemp = (50 + Math.random() * 5).toFixed(1);
+      document.getElementById('mon-cpu-temp').textContent = cpuTemp + ' ℃';
+      document.getElementById('mon-cpu-power').textContent = cpuPower + ' W';
+      document.getElementById('mon-gpu-temp').textContent = gpuTemp + ' ℃';
+
+      for (let i = 0; i < 16; i++) {
+        const ghz = i < 8 ? (4.85 + Math.random() * 0.45) : (5.05 + Math.random() * 0.55);
+        const pct = Math.min(100, Math.max(25, ((ghz - 3.5) / 2.3) * 100));
+        document.getElementById('fval-' + i).textContent = ghz.toFixed(1);
+        document.getElementById('ffill-' + i).style.height = pct.toFixed(0) + '%';
+      }
+
+      tempHistory.shift();
+      tempHistory.push(parseFloat(cpuTemp));
+      drawTempChart();
+    }
+    updateMonitor();
+    setInterval(updateMonitor, 1000);
+
+    // 7. 存档与还原
+    function confirmRestore(name) {
+      openModal({
+        title: '确认还原存档',
+        danger: true,
+        confirmText: '确认还原',
+        html: `确定要将系统与调优设置还原到 <strong>${name}</strong> 吗？`,
+        onConfirm: () => showToast('已还原到：' + name)
+      });
+    }
+
+    // 8. 设置温度保护滑块
+    document.getElementById('slider-protect-temp').addEventListener('input', e => {
+      document.getElementById('val-protect-temp').textContent = e.target.value + ' ℃';
+    });
+  </script>
+</body>
+</html>

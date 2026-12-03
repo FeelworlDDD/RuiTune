@@ -1,0 +1,213 @@
+<Window x:Class="RuiTune.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="锐调 RuiTune" Height="780" Width="1200"
+        MinWidth="1020" MinHeight="660"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F7"
+        FontFamily="Microsoft YaHei UI, Segoe UI">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 左侧毛玻璃侧边栏 -->
+        <Border Grid.Column="0" x:Name="SidebarBorder" Background="#EBEBF0" BorderBrush="#14000000" BorderThickness="0,0,1,0" Padding="14,18,14,14">
+            <DockPanel LastChildFill="True">
+                <!-- 顶部品牌 -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,18">
+                    <Border Width="34" Height="34" CornerRadius="10" Background="#007AFF">
+                        <TextBlock Text="锐" Foreground="White" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="锐调" FontSize="17" FontWeight="Bold" x:Name="BrandTitleText" Foreground="#1D1D1F"/>
+                        <TextBlock Text="RuiTune" FontSize="11" Foreground="#8E8E93"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- 底部作者与当前设备 -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                    <TextBlock Text="作者：孙小强" FontSize="12" Foreground="#8E8E93" Margin="8,0,0,6"/>
+                    <Border x:Name="MachineMiniBorder" Background="#FFFFFF" CornerRadius="12" Padding="12,10" BorderBrush="#14000000" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="当前设备" FontSize="11" Foreground="#8E8E93"/>
+                            <TextBlock x:Name="MiniDeviceText" Text="正在扫描硬件..." FontSize="12" FontWeight="SemiBold" Foreground="#1D1D1F" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 导航按钮 -->
+                <StackPanel x:Name="NavPanel" Margin="0,0,0,8">
+                    <Button x:Name="NavHome" Content="🏠  首页" Tag="home" Click="Nav_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="#007AFF" Foreground="White" FontWeight="SemiBold" FontSize="14" BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="NavOneClick" Content="⚡  一键优化" Tag="oneclick" Click="Nav_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="Transparent" Foreground="#1D1D1F" FontWeight="Medium" FontSize="14" BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="NavStutter" Content="🔍  卡顿排查" Tag="stutter" Click="Nav_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="Transparent" Foreground="#1D1D1F" FontWeight="Medium" FontSize="14" BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="NavWindows" Content="🪟  Windows 优化" Tag="windows" Click="Nav_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="Transparent" Foreground="#1D1D1F" FontWeight="Medium" FontSize="14" BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="NavCpu" Content="⚙️  处理器调优" Tag="cpu" Click="Nav_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="Transparent" Foreground="#1D1D1F" FontWeight="Medium" FontSize="14" BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="NavMonitor" Content="📈  实时监控" Tag="monitor" Click="Nav_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="Transparent" Foreground="#1D1D1F" FontWeight="Medium" FontSize="14" BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="NavBackup" Content="🕒  存档与还原" Tag="backup" Click="Nav_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="Transparent" Foreground="#1D1D1F" FontWeight="Medium" FontSize="14" BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="NavSettings" Content="🛠️  设置" Tag="settings" Click="Nav_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="Transparent" Foreground="#1D1D1F" FontWeight="Medium" FontSize="14" BorderThickness="0" Cursor="Hand"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 右侧主内容 -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="32,26,34,32">
+            <Grid>
+                <!-- 1. 首页 -->
+                <StackPanel x:Name="PageHome" Visibility="Visible">
+                    <DockPanel Margin="0,0,0,20">
+                        <Button DockPanel.Dock="Right" Content="重新扫描硬件" Style="{StaticResource SecondaryButton}" Click="Rescan_Click" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock Text="系统体检" FontSize="28" FontWeight="Bold" Foreground="#1D1D1F"/>
+                            <TextBlock x:Name="HomeSubtitle" Text="正在真实扫描本机硬件、BIOS、驱动与 Windows 游戏设置..." FontSize="14" Foreground="#6E6E73" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.35*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 评分圆环 -->
+                        <Border Grid.Column="0" Background="#FFFFFF" CornerRadius="16" Padding="22" Margin="0,0,14,0" BorderBrush="#14000000" BorderThickness="1">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid Width="166" Height="166" Margin="0,0,0,12">
+                                    <Ellipse Width="150" Height="150" Stroke="#E5E5EA" StrokeThickness="14"/>
+                                    <Path x:Name="ScoreArcPath" Stroke="#FF9F0A" StrokeThickness="14" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock x:Name="HomeScoreNum" Text="--" FontSize="42" FontWeight="Bold" Foreground="#1D1D1F" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="健康评分" FontSize="12" Foreground="#6E6E73" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock x:Name="HomeScoreSummary" Text="扫描中..." FontSize="14" FontWeight="SemiBold" Foreground="#6E6E73" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 硬件与驱动识别 -->
+                        <Border Grid.Column="1" Background="#FFFFFF" CornerRadius="16" Padding="22,18" BorderBrush="#14000000" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="硬件与驱动识别（本机真实信息）" FontSize="16" FontWeight="SemiBold" Foreground="#1D1D1F" Margin="0,0,0,12"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="125"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="处理器" Foreground="#6E6E73" Margin="0,5"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="HwCpu" Text="-" FontWeight="SemiBold" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="0,5"/>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="主板与 BIOS" Foreground="#6E6E73" Margin="0,5"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="HwBoard" Text="-" FontWeight="SemiBold" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="0,5"/>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="显卡与驱动" Foreground="#6E6E73" Margin="0,5"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="HwGpu" Text="-" FontWeight="SemiBold" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="0,5"/>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="内存状态" Foreground="#6E6E73" Margin="0,5"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="HwRam" Text="-" FontWeight="SemiBold" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="0,5"/>
+
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="显示器连接" Foreground="#6E6E73" Margin="0,5"/>
+                                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="HwMonitor" Text="-" FontWeight="SemiBold" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="0,5"/>
+
+                                    <TextBlock Grid.Row="5" Grid.Column="0" Text="AMD 驱动与应用" Foreground="#6E6E73" Margin="0,5"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="1" x:Name="HwDrivers" Text="-" FontWeight="SemiBold" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="0,5"/>
+
+                                    <TextBlock Grid.Row="6" Grid.Column="0" Text="系统版本" Foreground="#6E6E73" Margin="0,5"/>
+                                    <TextBlock Grid.Row="6" Grid.Column="1" x:Name="HwWindows" Text="-" FontWeight="SemiBold" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="0,5"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- 问题清单 -->
+                    <Border Background="#FFFFFF" CornerRadius="16" Padding="22,18" BorderBrush="#14000000" BorderThickness="1" Margin="0,0,0,18">
+                        <StackPanel>
+                            <TextBlock Text="体检问题清单" FontSize="16" FontWeight="SemiBold" Foreground="#1D1D1F" Margin="0,0,0,12"/>
+                            <StackPanel x:Name="IssueListPanel"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Button Content="进入一键优化（后续步骤逐步上线）" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center" Click="GotoOneClick_Click"/>
+                </StackPanel>
+
+                <!-- 2. 一键优化 -->
+                <StackPanel x:Name="PageOneClick" Visibility="Collapsed">
+                    <TextBlock Text="一键优化" FontSize="28" FontWeight="Bold" Foreground="#1D1D1F"/>
+                    <TextBlock Text="第一阶段第 3 步将接入真实一键执行与前后对比（当前 v0.1 专注于硬件与版本真实检测）" FontSize="14" Foreground="#6E6E73" Margin="0,6,0,18"/>
+                    <Border Background="#FFFFFF" CornerRadius="16" Padding="22" BorderBrush="#14000000" BorderThickness="1">
+                        <TextBlock Text="待接入项目：卓越性能电源计划、游戏模式、硬件加速 GPU 计划、关闭后台录制（保留 Game Bar）、关闭鼠标加速、游戏时勿扰、显示器刷新率开满。" TextWrapping="Wrap" Foreground="#1D1D1F" FontSize="14"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- 3. 卡顿排查 -->
+                <StackPanel x:Name="PageStutter" Visibility="Collapsed">
+                    <TextBlock Text="卡顿排查" FontSize="28" FontWeight="Bold" Foreground="#1D1D1F"/>
+                    <TextBlock Text="第一阶段第 4 步将接入 NVIDIA/AMD 着色器缓存一键清理与驱动版本检查" FontSize="14" Foreground="#6E6E73" Margin="0,6,0,18"/>
+                    <Border Background="#FFFFFF" CornerRadius="16" Padding="22" BorderBrush="#14000000" BorderThickness="1">
+                        <TextBlock Text="帧数很高但还是卡？多数是显卡驱动和着色器缓存的问题。后续步骤将直接在此扫描着色器文件夹体积并提供一键安全清理。" TextWrapping="Wrap" Foreground="#1D1D1F" FontSize="14"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- 4. Windows 优化 -->
+                <StackPanel x:Name="PageWindows" Visibility="Collapsed">
+                    <TextBlock Text="Windows 优化" FontSize="28" FontWeight="Bold" Foreground="#1D1D1F"/>
+                    <TextBlock Text="当前已读取本机显示器与系统设置，第一阶段第 3 步将接入全部开关修改与还原" FontSize="14" Foreground="#6E6E73" Margin="0,6,0,18"/>
+                    <Border Background="#FFFFFF" CornerRadius="16" Padding="22" BorderBrush="#14000000" BorderThickness="1">
+                        <DockPanel>
+                            <ComboBox x:Name="RefreshRateCombo" DockPanel.Dock="Right" Width="190" Padding="8,5" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <StackPanel>
+                                <TextBlock x:Name="MonitorTitleText" Text="显示器刷新率" FontSize="15" FontWeight="SemiBold" Foreground="#1D1D1F"/>
+                                <TextBlock Text="根据扫描到的本机显示器型号与最大刷新率自动列出可选档位" FontSize="13" Foreground="#6E6E73" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 5. 处理器调优 -->
+                <StackPanel x:Name="PageCpu" Visibility="Collapsed">
+                    <TextBlock Text="处理器调优" FontSize="28" FontWeight="Bold" Foreground="#1D1D1F"/>
+                    <TextBlock Text="第二、三阶段功能：多档性能模式、PBO、自动分核负压与游戏核心绑定" FontSize="14" Foreground="#6E6E73" Margin="0,6,0,18"/>
+                    <Border Background="#FFFFFF" CornerRadius="16" Padding="22" BorderBrush="#14000000" BorderThickness="1">
+                        <TextBlock Text="当前版本（v0.1）先确保首页硬件、BIOS、X3D 驱动与内存识别 100% 准确，避免误操作硬件。" TextWrapping="Wrap" Foreground="#1D1D1F" FontSize="14"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- 6. 实时监控 -->
+                <StackPanel x:Name="PageMonitor" Visibility="Collapsed">
+                    <TextBlock Text="实时监控" FontSize="28" FontWeight="Bold" Foreground="#1D1D1F"/>
+                    <TextBlock Text="第二阶段功能：实时温度、功耗、16 核频率与内存 1:1 同步监控" FontSize="14" Foreground="#6E6E73" Margin="0,6,0,18"/>
+                    <Border Background="#FFFFFF" CornerRadius="16" Padding="22" BorderBrush="#14000000" BorderThickness="1">
+                        <TextBlock Text="将在第二阶段接入硬件传感器，实时显示 CCD0 / CCD1 每颗核心频率与温度曲线。" TextWrapping="Wrap" Foreground="#1D1D1F" FontSize="14"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- 7. 存档与还原 -->
+                <StackPanel x:Name="PageBackup" Visibility="Collapsed">
+                    <TextBlock Text="存档与还原" FontSize="28" FontWeight="Bold" Foreground="#1D1D1F"/>
+                    <TextBlock Text="第一阶段第 2 步将接入永久初始版本备份、修改前自动存档与 Windows 系统还原点" FontSize="14" Foreground="#6E6E73" Margin="0,6,0,18"/>
+                    <Border Background="#FFFFFF" CornerRadius="16" Padding="22" BorderBrush="#14000000" BorderThickness="1">
+                        <TextBlock Text="当前 v0.1 仅做只读检测，不会对电脑做任何写入修改。" TextWrapping="Wrap" Foreground="#1D1D1F" FontSize="14"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- 8. 设置 -->
+                <StackPanel x:Name="PageSettings" Visibility="Collapsed">
+                    <TextBlock Text="设置" FontSize="28" FontWeight="Bold" Foreground="#1D1D1F"/>
+                    <TextBlock Text="关于锐调 RuiTune" FontSize="14" Foreground="#6E6E73" Margin="0,6,0,18"/>
+                    <Border Background="#FFFFFF" CornerRadius="16" Padding="22" BorderBrush="#14000000" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="锐调 RuiTune · v0.1.0（第一阶段第 1 步）" FontSize="16" FontWeight="Bold" Foreground="#1D1D1F"/>
+                            <TextBlock Text="作者：孙小强 · 免费软件 · 适用于 AMD 锐龙处理器" FontSize="14" Foreground="#6E6E73" Margin="0,6,0,0"/>
+                            <TextBlock Text="当前版本功能：真实扫描本机处理器、主板与 BIOS 版本、显卡驱动、内存状态、AMD 芯片组与 X3D 驱动版本、Game Bar 版本、显示器刷新率与健康评分。" TextWrapping="Wrap" FontSize="13.5" Foreground="#6E6E73" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>
